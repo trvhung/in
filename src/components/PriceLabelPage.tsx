@@ -7,6 +7,7 @@ import { PrintLayout } from './PrintLayout';
 import { Barcode } from './Barcode';
 import { MultiSelectModal } from './MultiSelectModal';
 import { LoyaltyLabel, DEFAULT_LOYALTY_PERCENTS } from './LoyaltyLabel';
+import { SaleLabel2 } from './SaleLabel2';
 import { useMasterProducts } from '../hooks/useMasterProducts';
 import {
   Printer,
@@ -39,12 +40,12 @@ const INITIAL_TEMPLATES: LabelTemplate[] = [
     saleLabelLine2Size: 24,
   },
   {
-    id: 'sale-70x38',
-    name: 'Tem Sale (Mica 70x38mm)',
+    id: 'sale2-70x38',
+    name: 'Tem Sale 2 (70x38mm)',
     width: '70mm',
     height: '38mm',
     columns: 1,
-    description: 'Khổ cài mica kệ hàng 70x38mm',
+    description: 'Ô EVENT xx% bên trái, SKU + tên bên phải, giá KM căn phải - khổ 70x38mm',
     showName: true,
     showPrice: true,
     showComparePrice: true,
@@ -53,10 +54,10 @@ const INITIAL_TEMPLATES: LabelTemplate[] = [
     showBarcode: false,
     bgColor: '#FFFFFF',
     customSaleLabel: false,
-    saleLabelLine1: 'SALE',
+    saleLabelLine1: 'EVENT',
     saleLabelLine2: '50%',
-    saleLabelLine1Size: 11,
-    saleLabelLine2Size: 24,
+    saleLabelLine1Size: 20,
+    saleLabelLine2Size: 34,
   },
   {
     id: 'loyalty-70x40',
@@ -449,6 +450,10 @@ export function PriceLabelPage() {
 
               if (activeTemplate.id.startsWith('loyalty-')) {
                 return <Fragment key={index}><LoyaltyLabel product={p} template={activeTemplate} /></Fragment>;
+              }
+
+              if (activeTemplate.id.startsWith('sale2-')) {
+                return <Fragment key={index}><SaleLabel2 product={p} template={activeTemplate} /></Fragment>;
               }
 
               if (activeTemplate.id === 'list-price') {

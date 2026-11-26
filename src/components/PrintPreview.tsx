@@ -1,6 +1,7 @@
 import { LabelTemplate, Product } from '../types';
 import { Barcode } from './Barcode';
 import { LoyaltyLabel, DEFAULT_LOYALTY_PERCENTS, DEFAULT_LOYALTY_TIERS } from './LoyaltyLabel';
+import { SaleLabel2 } from './SaleLabel2';
 import { Printer, Settings, Check, LayoutGrid, ToggleLeft, ToggleRight, Info } from 'lucide-react';
 import { useState } from 'react';
 
@@ -25,6 +26,8 @@ export function PrintPreview({
 }: PrintPreviewProps) {
   const [showSettings, setShowSettings] = useState(false);
   const isLoyalty = activeTemplate.id.startsWith('loyalty-');
+  const isSale2 = activeTemplate.id.startsWith('sale2-');
+  const isSaleLike = activeTemplate.id.startsWith('sale');
   const loyaltyPercents = { ...DEFAULT_LOYALTY_PERCENTS, ...activeTemplate.loyaltyPercents };
   const loyaltyTiers = { ...DEFAULT_LOYALTY_TIERS, ...activeTemplate.loyaltyTiers };
 
@@ -251,7 +254,7 @@ export function PrintPreview({
             )}
 
             {/* Custom SALE label text */}
-            {activeTemplate.id.startsWith('sale-') && (
+            {isSaleLike && (
               <>
                 <button
                   onClick={() => onUpdateTemplateOptions({ customSaleLabel: !activeTemplate.customSaleLabel })}
@@ -309,7 +312,7 @@ export function PrintPreview({
             )}
 
             {/* Color picker for sale templates */}
-            {activeTemplate.id.startsWith('sale-') && (
+            {isSaleLike && (
               <div className="flex items-center justify-between py-0.5">
                 <span className="text-xs text-gray-600">Màu nền</span>
                 <input
@@ -325,15 +328,17 @@ export function PrintPreview({
 
         {/* Single Label Realistic Preview Stage */}
         <div className={`rounded-xl flex flex-col items-center justify-center transition-all overflow-hidden ${
-          (activeTemplate.id.startsWith('sale-') || isLoyalty || activeTemplate.id === 'list-price')
+          (isSaleLike || isLoyalty || activeTemplate.id === 'list-price')
             ? 'bg-transparent p-2'
             : 'bg-gray-100 border border-gray-200 p-5'
         }`}
-        style={(activeTemplate.id.startsWith('sale-') || isLoyalty || activeTemplate.id === 'list-price') ? { minHeight: activeTemplate.id === 'list-price' ? '180px' : undefined } : { minHeight: '220px' }}
+        style={(isSaleLike || isLoyalty || activeTemplate.id === 'list-price') ? { minHeight: activeTemplate.id === 'list-price' ? '180px' : undefined } : { minHeight: '220px' }}
         >
           {activeProduct ? (
             isLoyalty ? (
               <LoyaltyLabel product={activeProduct} template={activeTemplate} />
+            ) : isSale2 ? (
+              <SaleLabel2 product={activeProduct} template={activeTemplate} />
             ) : activeTemplate.id.startsWith('sale-') ? (
               /* Sale Preview - exact print size */
               <div
