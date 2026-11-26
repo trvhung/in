@@ -8,14 +8,14 @@ interface SaleLabel2Props {
   className?: string;
 }
 
-// Tem Sale 2: ô EVENT xx% bên trái, SKU + tên bên phải, giá gạch + giá KM căn phải phía dưới
+// Tem Sale 2: ô SALE xx% bên trái, SKU + tên bên phải, giá gạch + giá KM căn phải phía dưới
 export function SaleLabel2({ product, template, className = '' }: SaleLabel2Props) {
   const hasStrikeThrough = product.price > 0 && !!product.comparePrice && product.comparePrice > product.price;
   const discountPercent = hasStrikeThrough
     ? Math.round(((product.comparePrice! - product.price) / product.comparePrice!) * 100)
     : 50;
   const displayPrice = product.price > 0 ? product.price : product.comparePrice || 0;
-  const line1 = template.customSaleLabel ? template.saleLabelLine1 || 'EVENT' : 'EVENT';
+  const line1 = template.customSaleLabel ? template.saleLabelLine1 || 'SALE' : 'SALE';
   const line2 = template.customSaleLabel ? template.saleLabelLine2 || '50%' : `${discountPercent}%`;
 
   return (
@@ -45,7 +45,7 @@ export function SaleLabel2({ product, template, className = '' }: SaleLabel2Prop
           <div className="text-[14px] font-semibold text-gray-800 leading-none tracking-wide mt-[1px]">{product.sku}</div>
         )}
         {template.showName && (
-          <div className="text-[10.5px] font-medium text-gray-800 uppercase leading-[1.2] line-clamp-2 mt-[5px]">
+          <div className="text-[12px] font-medium text-gray-800 uppercase leading-[1.2] line-clamp-3 mt-[8px]">
             {product.name}
           </div>
         )}
