@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Printer, Package, MapPin } from 'lucide-react';
+import { Printer, Package, MapPin, Tag } from 'lucide-react';
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -53,6 +53,19 @@ export function HomePage() {
           <div>
             <div className="font-bold text-lg">TẠO TEM KLN</div>
             <div className="text-sm text-gray-500">Tem vị trí 60×45mm từ file Excel</div>
+          </div>
+        </button>
+
+        <button
+          onClick={() => navigate('/tld')}
+          className="bg-white border-2 border-sky-500 hover:bg-sky-50 text-gray-800 rounded-2xl p-6 shadow-sm transition-all active:scale-[0.98] cursor-pointer text-left flex items-center gap-4 group"
+        >
+          <div className="bg-sky-100 text-sky-600 p-3 rounded-xl group-hover:bg-sky-200 transition-colors">
+            <Tag className="w-8 h-8" />
+          </div>
+          <div>
+            <div className="font-bold text-lg">TẠO TEM SẢN PHẨM TLD</div>
+            <div className="text-sm text-gray-500">Tem SKU 60×45mm từ file Excel (SKU + số lượng)</div>
           </div>
         </button>
       </div>

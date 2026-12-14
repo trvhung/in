@@ -92,7 +92,7 @@ export function generateKlnPDF(codes: string[], copies = 1, gap = DEFAULT_KLN_GA
   return doc.output('blob');
 }
 
-function downloadBlob(blob: Blob, filename: string) {
+export function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
